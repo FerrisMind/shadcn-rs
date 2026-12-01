@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>shadcn/ui parity reference</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      @font-face {
+        font-family: "Geist";
+        src: url("../../../../crates/shadcn-common/assets/fonts/Geist-Regular.ttf")
+          format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Geist";
+        src: url("../../../../crates/shadcn-common/assets/fonts/Geist-Medium.ttf")
+          format("truetype");
+        font-weight: 500;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Geist";
+        src: url("../../../../crates/shadcn-common/assets/fonts/Geist-SemiBold.ttf")
+          format("truetype");
+        font-weight: 600;
+        font-style: normal;
+        font-display: block;
+      }
+      html,
+      body {
+        width: 900px;
+        margin: 0;
+        background: #ffffff;
+        color: var(--foreground);
+        font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+    </style>
+    <style type="text/tailwindcss">
+      /* shadcn/ui new-york-v4 — registry:base neutral (light) */
+      :root {
+        --radius: 0.625rem;
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --radius-xl: calc(var(--radius) + 4px);
+        --background: oklch(1 0 0);
+        --foreground: oklch(0.145 0 0);
+        --card: oklch(1 0 0);
+        --card-foreground: oklch(0.145 0 0);
+        --popover: oklch(1 0 0);
+        --popover-foreground: oklch(0.145 0 0);
+        --primary: oklch(0.205 0 0);
+        --primary-foreground: oklch(0.985 0 0);
+        --secondary: oklch(0.97 0 0);
+        --secondary-foreground: oklch(0.205 0 0);
+        --muted: oklch(0.97 0 0);
+        --muted-foreground: oklch(0.556 0 0);
+        --accent: oklch(0.97 0 0);
+        --accent-foreground: oklch(0.205 0 0);
+        --destructive: oklch(0.577 0.245 27.325);
+        --destructive-foreground: oklch(0.985 0 0);
+        --border: oklch(0.922 0 0);
+        --input: oklch(0.922 0 0);
+        --ring: oklch(0.708 0 0);
+      }
+      @theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-popover: var(--popover);
+        --color-popover-foreground: var(--popover-foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-accent-foreground: var(--accent-foreground);
+        --color-destructive: var(--destructive);
+        --color-destructive-foreground: var(--destructive-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+      }
+      .shadcn-section {
+        margin-bottom: 24px;
+      }
+      .shadcn-section-title {
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      .shadcn-root {
+        padding: 32px 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shadcn-root">
+      <h1 class="text-2xl font-semibold leading-none">shadcn/ui parity gallery</h1>
+      <p class="mt-1 text-[13px] leading-5 text-muted-foreground">
+        egui-shadcn · shadcn/ui new-york-v4 · neutral · light
+      </p>
+
+      <div class="mt-5 flex items-start gap-10">
+        <!-- LEFT -->
+        <div class="w-[380px] shrink-0">
+          <section class="shadcn-section" data-section="button">
+            <h2 class="shadcn-section-title">Button</h2>
+            <div class="flex flex-wrap gap-2">
+              <button data-slot="button" data-variant="default" data-size="default" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all outline-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 bg-primary text-primary-foreground hover:bg-primary/90 h-9 px-4 py-2 has-[>svg]:px-3">Button</button>
+              <button data-slot="button" data-variant="secondary" data-size="default" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all outline-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 bg-secondary text-secondary-foreground hover:bg-secondary/80 h-9 px-4 py-2 has-[>svg]:px-3">Secondary</button>
+              <button data-slot="button" data-variant="outline" data-size="default" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all outline-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 has-[>svg]:px-3">Outline</button>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <button data-slot="button" data-variant="ghost" data-size="default" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all outline-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 has-[>svg]:px-3">Ghost</button>
+              <button data-slot="button" data-variant="destructive" data-size="default" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all outline-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 bg-destructive text-white hover:bg-destructive/90 h-9 px-4 py-2 has-[>svg]:px-3">Destructive</button>
+              <button data-slot="button" data-variant="link" data-size="default" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all outline-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 text-primary underline-offset-4 hover:underline h-9 px-4 py-2 has-[>svg]:px-3">Link</button>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center gap-2">
+              <button data-slot="button" data-variant="outline" data-size="sm" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap outline-none text-sm font-medium transition-all [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground h-8 gap-1.5 rounded-md px-3 has-[>svg]:px-2.5">Small</button>
+              <button data-slot="button" data-variant="outline" data-size="default" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all outline-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 has-[>svg]:px-3">Default</button>
+              <button data-slot="button" data-variant="outline" data-size="lg" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all outline-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground h-10 px-6 has-[>svg]:px-4">Large</button>
+              <button data-slot="button" data-variant="outline" data-size="icon" aria-label="Open" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all outline-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground size-9">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <section class="shadcn-section" data-section="badge">
+            <h2 class="shadcn-section-title">Badge</h2>
+            <div class="flex flex-wrap gap-2">
+              <span data-slot="badge" class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap bg-primary text-primary-foreground">Default</span>
+              <span data-slot="badge" class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap bg-secondary text-secondary-foreground">Secondary</span>
+              <span data-slot="badge" class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap border-border text-foreground">Outline</span>
+              <span data-slot="badge" class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap bg-destructive text-white">Destructive</span>
+            </div>
+          </section>
+
+          <section class="shadcn-section" data-section="input">
+            <h2 class="shadcn-section-title">Input</h2>
+            <input data-slot="input" type="email" placeholder="Email" class="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm" />
+            <input data-slot="input" type="email" value="Disabled" disabled class="mt-2 h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm" />
+          </section>
+
+          <section class="shadcn-section" data-section="textarea">
+            <h2 class="shadcn-section-title">Textarea</h2>
+            <textarea data-slot="textarea" placeholder="Tell us about yourself" class="flex field-sizing-content min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground md:text-sm"></textarea>
+          </section>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="w-[380px] shrink-0">
+          <section class="shadcn-section" data-section="checkbox">
+            <h2 class="shadcn-section-title">Checkbox</h2>
+            <div class="flex items-center gap-2">
+              <button role="checkbox" aria-checked="true" data-state="checked" class="peer size-4 shrink-0 rounded-[4px] border border-input shadow-xs transition-shadow outline-none data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground">
+                <span class="grid place-content-center text-current">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+              </button>
+              <label class="flex items-center gap-2 text-sm font-medium leading-none select-none">Accept terms and conditions</label>
+            </div>
+            <div class="mt-2 flex items-center gap-2">
+              <button role="checkbox" aria-checked="false" data-state="unchecked" class="peer size-4 shrink-0 rounded-[4px] border border-input shadow-xs transition-shadow outline-none"></button>
+              <label class="flex items-center gap-2 text-sm font-medium leading-none select-none">Send me product updates</label>
+            </div>
+          </section>
+
+          <section class="shadcn-section" data-section="switch">
+            <h2 class="shadcn-section-title">Switch</h2>
+            <div class="flex items-center gap-2">
+              <button role="switch" aria-checked="false" data-state="unchecked" data-size="default" class="peer group/switch inline-flex shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none data-[size=default]:h-[1.15rem] data-[size=default]:w-8 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input">
+                <span data-state="unchecked" class="pointer-events-none block rounded-full bg-background ring-0 transition-transform group-data-[size=default]/switch:size-4 data-[state=checked]:translate-x-[calc(100%-2px)] data-[state=unchecked]:translate-x-0"></span>
+              </button>
+              <label class="text-sm font-medium leading-none">Notifications</label>
+            </div>
+            <div class="mt-2 flex items-center gap-2">
+              <button role="switch" aria-checked="true" data-state="checked" data-size="default" class="peer group/switch inline-flex shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none data-[size=default]:h-[1.15rem] data-[size=default]:w-8 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input">
+                <span data-state="checked" class="pointer-events-none block rounded-full bg-background ring-0 transition-transform group-data-[size=default]/switch:size-4 data-[state=checked]:translate-x-[calc(100%-2px)] data-[state=unchecked]:translate-x-0"></span>
+              </button>
+              <label class="text-sm font-medium leading-none">Airplane mode</label>
+            </div>
+          </section>
+
+          <section class="shadcn-section" data-section="tabs">
+            <h2 class="shadcn-section-title">Tabs</h2>
+            <div data-slot="tabs" class="group/tabs flex flex-col gap-2">
+              <div role="tablist" data-slot="tabs-list" class="group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-[orientation=horizontal]/tabs:h-9 bg-muted">
+                <button role="tab" aria-selected="true" data-state="active" class="relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm">Account</button>
+                <button role="tab" aria-selected="false" data-state="inactive" class="relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all hover:text-foreground">Password</button>
+              </div>
+              <div data-slot="tabs-content" class="flex-1 outline-none text-sm">Update your account settings.</div>
+            </div>
+          </section>
+
+          <section class="shadcn-section" data-section="card">
+            <h2 class="shadcn-section-title">Card</h2>
+            <div data-slot="card" class="flex w-[380px] flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm">
+              <div data-slot="card-header" class="grid gap-2 px-6">
+                <div class="leading-none font-semibold text-lg">Create project</div>
+                <div class="text-sm text-muted-foreground">Deploy your new project in one-click.</div>
+              </div>
+              <div class="px-6">
+                <label class="mb-2 flex text-sm font-medium leading-none select-none">Name</label>
+                <input class="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none" value="shadcn-rs" />
+                <button class="mt-4 inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">Deploy</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="mt-4 border-t"></div>
+      <p class="mt-2 text-xs text-muted-foreground">
+        Components rendered with default egui-shadcn props.
+      </p>
+    </main>
+  </body>
+</html>

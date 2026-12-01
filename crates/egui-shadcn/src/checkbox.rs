@@ -78,7 +78,7 @@ pub struct CheckboxOptions {
 impl Default for CheckboxOptions {
     fn default() -> Self {
         Self {
-            variant: ControlVariant::Secondary,
+            variant: ControlVariant::Primary,
             size: ControlSize::Md,
             enabled: true,
             invalid: false,
@@ -101,9 +101,9 @@ pub enum CheckboxVariant {
 impl CheckboxVariant {
     fn to_control(self) -> ControlVariant {
         match self {
-            CheckboxVariant::Surface => ControlVariant::Secondary,
+            // shadcn/ui checked checkbox: `bg-primary text-primary-foreground`.
+            CheckboxVariant::Surface | CheckboxVariant::Soft => ControlVariant::Primary,
             CheckboxVariant::Classic => ControlVariant::Outline,
-            CheckboxVariant::Soft => ControlVariant::Primary,
         }
     }
 }
@@ -275,7 +275,11 @@ pub fn checkbox_state(
     let metrics = checkbox_metrics(size);
     let toggle_tokens = checkbox_tokens_with_options(&theme.palette, variant, high_contrast, color);
     let rounding = CornerRadius::same((metrics.track_size.x * 0.25).round() as u8);
-    let icon_spacing = visuals.padding.x * 0.35;
+    // shadcn/ui composes checkbox + label with `gap-2` (8px).
+    let icon_spacing = match size {
+        ControlSize::Sm | ControlSize::IconSm => 6.0,
+        _ => 8.0,
+    };
     let focus_ring = Stroke::new(
         3.0_f32,
         mix(
@@ -371,11 +375,13 @@ pub fn checkbox_state(
 
                 painter.rect_filled(track_rect, rounding, track_state.bg_fill);
                 if track_state.border != Stroke::NONE {
+                    // shadcn/ui uses `box-sizing: border-box`: the 1px
+                    // border is part of the 16x16 box.
                     painter.rect_stroke(
                         track_rect,
                         rounding,
                         track_state.border,
-                        StrokeKind::Outside,
+                        StrokeKind::Inside,
                     );
                 }
 

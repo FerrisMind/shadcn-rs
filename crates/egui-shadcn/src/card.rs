@@ -38,7 +38,8 @@ impl CardSize {
         match self {
             CardSize::Size1 => vec2(12.0, 10.0),
             CardSize::Size2 => vec2(16.0, 12.0),
-            CardSize::Size3 => vec2(20.0, 16.0),
+            // shadcn/ui card: `py-6 px-6` (24px).
+            CardSize::Size3 => vec2(24.0, 24.0),
             CardSize::Size4 => vec2(24.0, 20.0),
             CardSize::Size5 => vec2(32.0, 24.0),
         }
@@ -223,7 +224,7 @@ pub fn card_tokens_with_options(
             );
 
             let border_color = palette.border;
-            let stroke = Stroke::new(if high_contrast { 1.0_f32 } else { 0.75_f32 }, border_color);
+            let stroke = Stroke::new(1.0_f32, border_color);
             let stroke_hover =
                 Stroke::new(stroke.width, mix(border_color, palette.foreground, 0.08));
             let stroke_active =

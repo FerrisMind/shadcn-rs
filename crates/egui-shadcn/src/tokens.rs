@@ -90,8 +90,9 @@ pub const DEFAULT_RADIUS: RadiusScale = RadiusScale {
     r2: 6.0,
     r3: 8.0,
     r4: 10.0,
-    r5: 12.0,
-    r6: 16.0,
+    // shadcn/ui `--radius-xl` and `--radius-2xl` at `--radius: 0.625rem`.
+    r5: 14.0,
+    r6: 18.0,
 };
 
 pub const DEFAULT_FOCUS: FocusTokens = FocusTokens { ring_width: 3.0 };
@@ -1184,17 +1185,21 @@ pub fn checkbox_tokens_with_high_contrast(
     high_contrast: bool,
 ) -> ToggleTokens {
     let fg_off = mix(palette.foreground, palette.muted_foreground, 0.4);
-    let off_idle =
-        StateColors::with_border(palette.input, fg_off, Stroke::new(1.0_f32, palette.border));
-    let off_hovered = StateColors::with_border(
-        mix(palette.input, Color32::WHITE, 0.04),
+    // shadcn/ui unchecked checkbox: transparent fill and `border-input`.
+    let off_idle = StateColors::with_border(
+        Color32::TRANSPARENT,
         fg_off,
-        Stroke::new(1.0_f32, mix(palette.border, palette.foreground, 0.1)),
+        Stroke::new(1.0_f32, palette.input),
+    );
+    let off_hovered = StateColors::with_border(
+        Color32::TRANSPARENT,
+        fg_off,
+        Stroke::new(1.0_f32, mix(palette.input, palette.foreground, 0.1)),
     );
     let off_active = StateColors::with_border(
-        mix(palette.input, Color32::WHITE, 0.08),
+        Color32::TRANSPARENT,
         fg_off,
-        Stroke::new(1.5_f32, mix(palette.border, palette.primary, 0.25)),
+        Stroke::new(1.5_f32, mix(palette.input, palette.primary, 0.25)),
     );
 
     let on = variant_tokens(palette, variant);
@@ -1264,13 +1269,19 @@ pub fn switch_tokens_with_options(
         / 255.0;
     let accent_is_light = accent_luminance > 0.5;
 
-    let thumb_base = options.thumb_color.unwrap_or_else(|| {
-        mix(
-            palette.background,
-            mix(palette.foreground, Color32::WHITE, 0.15),
-            0.9,
-        )
-    });
+    // shadcn/ui switch thumb: `bg-background` (light theme) and
+    // `bg-foreground` (dark theme) — i.e. always contrast with the track.
+    let background_luminance = (palette.background.r() as f32 * 0.299
+        + palette.background.g() as f32 * 0.587
+        + palette.background.b() as f32 * 0.114)
+        / 255.0;
+    let thumb_base = options
+        .thumb_color
+        .unwrap_or(if background_luminance > 0.5 {
+            palette.background
+        } else {
+            palette.foreground
+        });
 
     let thumb_on = if let Some(custom) = options.thumb_color {
         custom
@@ -1311,19 +1322,13 @@ pub fn switch_tokens_with_options(
             (idle, hovered, active)
         }
         _ => {
+            // shadcn/ui switch: `border border-transparent`, `bg-input`.
             let off_bg = palette.input;
-            let off_border = Stroke::new(1.0_f32, mix(palette.border, palette.input, 0.4));
-            let idle = StateColors::with_border(off_bg, off_fg, off_border);
-            let hovered = StateColors::with_border(
-                mix(off_bg, Color32::WHITE, 0.06),
-                off_fg,
-                Stroke::new(1.0_f32, mix(off_border.color, palette.foreground, 0.1)),
-            );
-            let active = StateColors::with_border(
-                mix(off_bg, Color32::WHITE, 0.12),
-                off_fg,
-                Stroke::new(1.2_f32, mix(off_border.color, options.accent, 0.2)),
-            );
+            let idle = StateColors::with_border(off_bg, off_fg, Stroke::NONE);
+            let hovered =
+                StateColors::with_border(mix(off_bg, Color32::WHITE, 0.06), off_fg, Stroke::NONE);
+            let active =
+                StateColors::with_border(mix(off_bg, Color32::WHITE, 0.12), off_fg, Stroke::NONE);
             (idle, hovered, active)
         }
     };
@@ -1333,7 +1338,7 @@ pub fn switch_tokens_with_options(
             options.accent,
             mix(options.accent, Color32::WHITE, 0.08),
             mix(options.accent, Color32::WHITE, 0.14),
-            Stroke::new(1.0_f32, mix(options.accent, palette.foreground, 0.08)),
+            Stroke::NONE,
         ),
         SwitchVariant::Classic => (
             mix(options.accent, palette.background, 0.06),
@@ -1417,15 +1422,15 @@ pub fn toggle_metrics(size: ControlSize) -> ToggleMetrics {
 }
 
 pub fn switch_metrics(size: SwitchSize) -> ToggleMetrics {
-    let (height, thumb_inset): (f32, f32) = match size {
-        SwitchSize::Size1 => (16.0, 1.0),
-        SwitchSize::Size2 => (20.0, 1.0),
-        SwitchSize::Size3 => (24.0, 1.0),
+    // shadcn/ui switch: `h-[1.15rem] w-8` with a `size-4` thumb (default),
+    // `h-3.5 w-6` with a `size-3` thumb (sm).
+    let (track_w, track_h, thumb) = match size {
+        SwitchSize::Size1 => (24.0, 14.0, 12.0),
+        SwitchSize::Size2 => (32.0, 18.4, 16.0),
+        SwitchSize::Size3 => (40.0, 22.0, 20.0),
     };
-    let track_w = height * 1.75;
-    let thumb = (height - thumb_inset * 2.0).max(12.0);
     ToggleMetrics {
-        track_size: Vec2::new(track_w, height),
+        track_size: Vec2::new(track_w, track_h),
         thumb_size: Vec2::splat(thumb),
     }
 }
