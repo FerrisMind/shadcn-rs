@@ -43,8 +43,9 @@ pub enum InputSize {
 impl InputSize {
     pub fn height(self) -> f32 {
         match self {
+            // shadcn/ui input default: `h-9` (36px).
             InputSize::Size1 => 24.0,
-            InputSize::Size2 => 32.0,
+            InputSize::Size2 => 36.0,
             InputSize::Size3 => 40.0,
         }
     }
@@ -64,7 +65,8 @@ impl InputSize {
     pub fn padding(self) -> Vec2 {
         match self {
             InputSize::Size1 => vec2(6.0, 4.0),
-            InputSize::Size2 => vec2(8.0, 6.0),
+            // shadcn/ui input: `px-3 py-1` (12px / 4px).
+            InputSize::Size2 => vec2(12.0, 4.0),
             InputSize::Size3 => vec2(12.0, 8.0),
         }
     }
@@ -72,7 +74,8 @@ impl InputSize {
     pub fn rounding(self) -> CornerRadius {
         match self {
             InputSize::Size1 => CornerRadius::same(4),
-            InputSize::Size2 => CornerRadius::same(6),
+            // shadcn/ui input: `rounded-md` (8px at the default radius).
+            InputSize::Size2 => CornerRadius::same(8),
             InputSize::Size3 => CornerRadius::same(8),
         }
     }
@@ -123,8 +126,9 @@ impl InputRadius {
         match self {
             InputRadius::None => CornerRadius::same(0),
             InputRadius::Small => CornerRadius::same(4),
-            InputRadius::Medium => CornerRadius::same(6),
-            InputRadius::Large => CornerRadius::same(8),
+            // shadcn/ui input default: `rounded-md` (8px).
+            InputRadius::Medium => CornerRadius::same(8),
+            InputRadius::Large => CornerRadius::same(12),
             InputRadius::Full => CornerRadius::same(255),
         }
     }

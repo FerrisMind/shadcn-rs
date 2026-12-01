@@ -62,7 +62,8 @@ impl TextareaSize {
     pub fn padding(self) -> Vec2 {
         match self {
             TextareaSize::Size1 => vec2(6.0, 4.0),
-            TextareaSize::Size2 => vec2(8.0, 6.0),
+            // shadcn/ui textarea: `px-3 py-2` (12px / 8px).
+            TextareaSize::Size2 => vec2(12.0, 8.0),
             TextareaSize::Size3 => vec2(12.0, 8.0),
         }
     }
@@ -70,8 +71,7 @@ impl TextareaSize {
     pub fn rounding(self) -> CornerRadius {
         match self {
             TextareaSize::Size1 => CornerRadius::same(4),
-            TextareaSize::Size2 => CornerRadius::same(6),
-            TextareaSize::Size3 => CornerRadius::same(8),
+            TextareaSize::Size2 | TextareaSize::Size3 => CornerRadius::same(8),
         }
     }
 }
@@ -105,8 +105,9 @@ impl TextareaRadius {
         match self {
             TextareaRadius::None => CornerRadius::same(0),
             TextareaRadius::Small => CornerRadius::same(4),
-            TextareaRadius::Medium => CornerRadius::same(6),
-            TextareaRadius::Large => CornerRadius::same(8),
+            // shadcn/ui textarea default: `rounded-md` (8px).
+            TextareaRadius::Medium => CornerRadius::same(8),
+            TextareaRadius::Large => CornerRadius::same(12),
             TextareaRadius::Full => CornerRadius::same(255),
         }
     }

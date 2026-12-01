@@ -6,7 +6,7 @@
 //! ```
 
 use crate::theme::Theme;
-use egui::{Color32, CursorIcon, Response, RichText, Sense, Ui, Vec2};
+use egui::{Color32, CursorIcon, Response, RichText, Sense, Ui};
 use lucide_icons::Icon;
 
 // =============================================================================
@@ -19,6 +19,20 @@ pub enum BadgeSize {
     Size1,
     Size2,
     Size3,
+}
+
+impl BadgeSize {
+    /// `(font_size, padding)` for the badge body.
+    pub fn metrics(self) -> (f32, egui::Vec2) {
+        // shadcn/ui badge: `px-2 py-0.5 text-xs` (`rounded-full`). egui's
+        // 12px line box is ~2px taller than CSS `text-xs`, so `py` is reduced
+        // by 1px to keep the rendered 22px height.
+        match self {
+            BadgeSize::Size1 => (12.0, egui::Vec2::new(8.0, 1.0)),
+            BadgeSize::Size2 => (13.0, egui::Vec2::new(10.0, 2.0)),
+            BadgeSize::Size3 => (14.0, egui::Vec2::new(12.0, 3.0)),
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -107,15 +121,27 @@ pub fn badge(ui: &mut Ui, theme: &Theme, props: BadgeProps<'_>) -> Response {
     let (bg_color, text_color, border_color) = match props.variant {
         BadgeVariant::Default => {
             let color = props.color.unwrap_or(theme.palette.primary);
-            (color, theme.palette.primary_foreground, color)
+            (
+                color,
+                theme.palette.primary_foreground,
+                Color32::TRANSPARENT,
+            )
         }
         BadgeVariant::Secondary => {
             let color = props.color.unwrap_or(theme.palette.secondary);
-            (color, theme.palette.secondary_foreground, color)
+            (
+                color,
+                theme.palette.secondary_foreground,
+                Color32::TRANSPARENT,
+            )
         }
         BadgeVariant::Destructive => {
             let color = props.color.unwrap_or(theme.palette.destructive);
-            (color, theme.palette.destructive_foreground, color)
+            (
+                color,
+                theme.palette.destructive_foreground,
+                Color32::TRANSPARENT,
+            )
         }
         BadgeVariant::Outline => (
             Color32::TRANSPARENT,
@@ -124,13 +150,9 @@ pub fn badge(ui: &mut Ui, theme: &Theme, props: BadgeProps<'_>) -> Response {
         ),
     };
 
-    let (font_size, padding) = match props.size {
-        BadgeSize::Size1 => (11.0, Vec2::new(6.0, 2.0)),
-        BadgeSize::Size2 => (12.0, Vec2::new(8.0, 3.0)),
-        BadgeSize::Size3 => (13.0, Vec2::new(10.0, 4.0)),
-    };
+    let (font_size, padding) = props.size.metrics();
 
-    let rounding = theme.radius.r6; // Use r6 as pill shape
+    let rounding = egui::CornerRadius::same(u8::MAX); // rounded-full
 
     let sense = if is_link {
         Sense::click()

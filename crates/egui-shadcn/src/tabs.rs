@@ -824,8 +824,8 @@ fn resolve_tabs_tokens(palette: &ColorPalette, props: &TabsProps<'_>) -> TabsTok
                 TabsSize::Size2 => CornerRadius::same(8),
             };
 
-            let trigger_stroke =
-                Stroke::new(1.0_f32, mix(palette.border, palette.foreground, 0.22));
+            // shadcn/ui tabs trigger: `border border-transparent`.
+            let trigger_stroke = Stroke::NONE;
 
             let active_bg = palette.background;
             TabsTokens {
@@ -840,7 +840,7 @@ fn resolve_tabs_tokens(palette: &ColorPalette, props: &TabsProps<'_>) -> TabsTok
                 trigger_idle_bg: Color32::TRANSPARENT,
                 trigger_hover_bg: hover_bg,
                 trigger_active_bg: active_bg,
-                trigger_idle_text: palette.muted_foreground,
+                trigger_idle_text: mix(palette.foreground, palette.background, 0.4),
                 trigger_hover_text: palette.foreground,
                 trigger_active_text: palette.foreground,
                 focus_ring,

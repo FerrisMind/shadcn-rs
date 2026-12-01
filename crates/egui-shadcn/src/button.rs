@@ -120,19 +120,14 @@ impl ButtonSize {
     }
 
     pub fn rounding(self) -> CornerRadius {
-        match self {
-            ButtonSize::Sm | ButtonSize::IconSm => CornerRadius::same(6),
-            ButtonSize::Default | ButtonSize::Icon => CornerRadius::same(8),
-            ButtonSize::Lg | ButtonSize::IconLg => CornerRadius::same(10),
-        }
+        // shadcn/ui button sizes all use `rounded-md` (8px at the default
+        // `--radius: 0.625rem`).
+        CornerRadius::same(8)
     }
 
     pub fn font_size(self) -> f32 {
-        match self {
-            ButtonSize::Sm | ButtonSize::IconSm => 13.0,
-            ButtonSize::Default | ButtonSize::Icon => 14.0,
-            ButtonSize::Lg | ButtonSize::IconLg => 15.0,
-        }
+        // shadcn/ui applies `text-sm` (14px) to every button size.
+        14.0
     }
 
     pub fn font(self) -> FontId {
@@ -153,17 +148,13 @@ impl ButtonSize {
     pub fn gap(self) -> f32 {
         match self {
             ButtonSize::Sm | ButtonSize::IconSm => 6.0,
-            ButtonSize::Default | ButtonSize::Icon => 8.0,
-            ButtonSize::Lg | ButtonSize::IconLg => 12.0,
+            _ => 8.0,
         }
     }
 
     pub fn icon_size(self) -> f32 {
-        match self {
-            ButtonSize::Sm | ButtonSize::IconSm => 14.0,
-            ButtonSize::Default | ButtonSize::Icon => 16.0,
-            ButtonSize::Lg | ButtonSize::IconLg => 18.0,
-        }
+        // shadcn/ui normalizes every icon to `size-4` (16px).
+        16.0
     }
 }
 

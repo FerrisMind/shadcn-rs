@@ -38,7 +38,9 @@ wasm-bindgen = "0.2"
 [dev-dependencies]
 env_logger = { workspace = true }
 eframe = "0.33"
+image = { version = "0.25", default-features = false, features = ["png"] }
 rfd = "0.16"
+shadcn-common = { workspace = true, features = ["fonts"] }
 
 [build-dependencies]
 winres = "0.1"
